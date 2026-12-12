@@ -1,31 +1,24 @@
-﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37216.2 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "JsonConverter", "JsonConverter.vcxproj", "{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "JsonConverter", "JsonConverter.vcxproj", "{0A93759A-2E88-4BE4-9AD6-4D7B30622C6B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
-		Debug|x86 = Debug|x86
 		Release|x64 = Release|x64
-		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Debug|x64.ActiveCfg = Debug|x64
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Debug|x64.Build.0 = Debug|x64
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Debug|x86.ActiveCfg = Debug|Win32
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Debug|x86.Build.0 = Debug|Win32
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Release|x64.ActiveCfg = Release|x64
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Release|x64.Build.0 = Release|x64
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Release|x86.ActiveCfg = Release|Win32
-		{E31F3A10-62EC-44C0-BEF2-50F2A3C1603B}.Release|x86.Build.0 = Release|Win32
+		{0A93759A-2E88-4BE4-9AD6-4D7B30622C6B}.Debug|x64.ActiveCfg = Debug|x64
+		{0A93759A-2E88-4BE4-9AD6-4D7B30622C6B}.Debug|x64.Build.0 = Debug|x64
+		{0A93759A-2E88-4BE4-9AD6-4D7B30622C6B}.Release|x64.ActiveCfg = Release|x64
+		{0A93759A-2E88-4BE4-9AD6-4D7B30622C6B}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {E94B4C84-2906-4CF8-BA4E-823909501B97}
+		SolutionGuid = {AA9155D9-A941-465F-9708-68E4A2CF6DB3}
 	EndGlobalSection
 EndGlobal
