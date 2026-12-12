@@ -18,111 +18,127 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="JsonConverter.cpp">
+    <ClCompile Include="src\cli\main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\pressure_conform_parser.cpp">
+    <ClCompile Include="src\converter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\ring_forces_parser.cpp">
+    <ClCompile Include="src\core\data_row.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="factory\parser_factory.cpp">
+    <ClCompile Include="src\core\file_header.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="builders\json_builder.cpp">
+    <ClCompile Include="src\core\json_writer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\parser_face_wear.cpp">
+    <ClCompile Include="src\core\number_token.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\RingPositionCycleParser.cpp">
+    <ClCompile Include="src\core\text_utils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\FaceClearanceConformParser.cpp">
+    <ClCompile Include="src\handlers\line_series_handler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\StrainEnergyConformParser.cpp">
+    <ClCompile Include="src\handlers\line_series_types.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\SurfaceAnimParser.cpp">
+    <ClCompile Include="src\handlers\matrix_frames_handler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="parsers\Scatter3dAnimParser.cpp">
+    <ClCompile Include="src\handlers\matrix_frames_types.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="builders\layout\layout_writer.cpp">
+    <ClCompile Include="src\handlers\point_frames_handler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="builders\animation\animation_controls_writer.cpp">
+    <ClCompile Include="src\handlers\point_frames_types.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="builders\animation\animation_frames_writer.cpp">
+    <ClCompile Include="src\handlers\single_matrix_handler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\handlers\single_matrix_types.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\handlers\type_registry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\plotly\figure_parts.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\plotly\line_figure.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\plotly\point_figure.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\plotly\surface_figure.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="file_detector.ch">
-      <Filter>Source Files</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="builders\json_builder.h">
+    <ClInclude Include="src\converter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\base_parser.h">
+    <ClInclude Include="src\core\conversion_result.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="utils\file_utils.h">
+    <ClInclude Include="src\core\data_row.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="registry\parser_registry.h">
+    <ClInclude Include="src\core\file_header.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="config\file_type.h">
+    <ClInclude Include="src\core\json_writer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="models\plot_data.h">
+    <ClInclude Include="src\core\line_reader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\ring_forces_parser.h">
+    <ClInclude Include="src\core\number_token.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="factory\parser_factory.h">
+    <ClInclude Include="src\core\text_utils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\parser_face_wear.h">
+    <ClInclude Include="src\core\value_extremes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\pressure_conform_parser.h">
+    <ClInclude Include="src\handlers\line_series_handler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\RingPositionCycleParser.h">
+    <ClInclude Include="src\handlers\matrix_frames_handler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\FaceClearanceConformParser.h">
+    <ClInclude Include="src\handlers\point_frames_handler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\StrainEnergyConformParser.h">
+    <ClInclude Include="src\handlers\single_matrix_handler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\SurfaceAnimParser.h">
+    <ClInclude Include="src\handlers\type_handler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="parsers\Scatter3dAnimParser.h">
+    <ClInclude Include="src\handlers\type_registry.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="builders\layout\layout_writer.h">
+    <ClInclude Include="src\plotly\axis_range.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="builders\animation\animation_controls_writer.h">
+    <ClInclude Include="src\plotly\figure_parts.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="builders\animation\animation_frames_writer.h">
+    <ClInclude Include="src\plotly\line_figure.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="CMakeLists.txt" />
+    <ClInclude Include="src\plotly\point_figure.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\plotly\surface_figure.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
