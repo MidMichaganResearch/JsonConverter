@@ -41,6 +41,7 @@ namespace plotconv {
             w.key("x");
             w.writeNumber(1.02);
             writeTitle(w, s.zLabel);
+            writeTickSuffix(w, s.zUnits);
 
 			// Sets the number of ticks on the color scale to 10.
             w.key("nticks");
@@ -82,7 +83,9 @@ namespace plotconv {
         w.key("layout");
         w.beginObject();
         writeTitle(w, surface.title);
-        writeScene(w, surface.xLabel, surface.xRange, surface.yLabel, surface.yRange, surface.zLabel, surface.zRange);
+        writeScene(w,   { surface.xLabel, "", surface.xRange },
+                        { surface.yLabel, "", surface.yRange },
+                        { surface.zLabel, surface.zUnits, surface.zRange });
         
 		// Verifies that if the surface plot is animated, it must add the controls for the animation, including the play/stop buttons and the slider for selecting frames.
         if (animated)

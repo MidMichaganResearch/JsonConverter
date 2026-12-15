@@ -1,4 +1,5 @@
 #include "plotly/figure_parts.h"
+#include "core/units.h"
 
 namespace plotconv {
 
@@ -11,25 +12,25 @@ namespace plotconv {
         constexpr int kPlayFrameDurationMs = 50;
 
         /// <summary>
-        /// Writes the label, range, and autorange setting of the given axis to the JSON writer.
+        /// Writes the label, units, range, and autorange setting of the given axis to the JSON writer.
         /// </summary>
         /// <param name="w"> Instance of the JSON writer. </param>
         /// <param name="name"> Name of the axis. </param>
-        /// <param name="label"> Label for the axis. </param>
-        /// <param name="range"> Range for the axis. </param>
-        void writeAxis(JsonWriter& w, const char* name, const std::string& label, const AxisRange& range)
+        /// <param name="axis"> Label, units and range of the axis. </param>
+        void writeAxis(JsonWriter& w, const char* name, const SceneAxis& axis)
         {
             w.key(name);
             w.beginObject();
 
-			// Sets the title of the axis using the provided label.
-            writeTitle(w, label);
+            // Sets the title of the axis using the provided label, and the units after its numbers.
+            writeTitle(w, axis.label);
+            writeTickSuffix(w, axis.units);
 
-			// Sets the range of the axis using an array with the minimum and maximum values.
+            // Sets the range of the axis using an array with the minimum and maximum values.
             w.key("range");
             w.beginArray();
-            w.writeNumber(range.min);
-            w.writeNumber(range.max);
+            w.writeNumber(axis.range.min);
+            w.writeNumber(axis.range.max);
             w.endArray();
 
 			// Disables autorange for the axis to ensure that the specified range is used.
@@ -88,13 +89,28 @@ namespace plotconv {
     }
 
     /// <summary>
-    /// Writes the scene information including camera position, axis labels, ranges, and aspect ratio, to the JSON writer.
+    /// Writes the units of an axis or color bar, so Plotly shows them after every tick number and hover value.
+    /// </summary>
+    /// <param name="w"> Instance of the JSON writer. </param>
+    /// <param name="units"> The units as shown, e.g. "psi"; empty: nothing is written. </param>
+    void writeTickSuffix(JsonWriter& w, const std::string& units)
+    {
+        const std::string suffix = tickSuffix(units);
+        if (!suffix.empty())
+        {
+            w.key("ticksuffix");
+            w.writeString(suffix);
+        }
+    }
+
+    /// <summary>
+    /// Writes the scene information including camera position, axis labels, units, ranges, and aspect ratio, to the JSON writer.
     /// </summary>
     /// <param name="w"> Instance of the JSON writer. </param>
     void writeScene(JsonWriter& w,
-                    const std::string& xLabel, const AxisRange& xRange,
-                    const std::string& yLabel, const AxisRange& yRange,
-                    const std::string& zLabel, const AxisRange& zRange)
+        const SceneAxis& x,
+        const SceneAxis& y,
+        const SceneAxis& z)
     {
         w.key("scene");
         w.beginObject();
@@ -114,9 +130,9 @@ namespace plotconv {
         w.endObject();
 
 		// Sets the labels and ranges for the x, y, and z axes.
-        writeAxis(w, "xaxis", xLabel, xRange);
-        writeAxis(w, "yaxis", yLabel, yRange);
-        writeAxis(w, "zaxis", zLabel, zRange);
+        writeAxis(w, "xaxis", x);
+        writeAxis(w, "yaxis", y);
+        writeAxis(w, "zaxis", z);
 
 		// Sets the aspect mode to manual.
         w.key("aspectmode");

@@ -51,13 +51,18 @@ namespace plotconv {
         }
 
         /// <summary>
-        /// Writes the title of a 2D axis to the JSON writer.
+        /// Writes the title of a 2D axis and the units shown after its numbers to the JSON writer.
         /// </summary>
-        void writeAxisTitle(JsonWriter& w, const char* name, const std::string& label)
+        /// <param name="w"> Instance of the JSON writer. </param>
+        /// <param name="name"> Name of the axis. </param>
+        /// <param name="label"> Label for the axis. </param>
+        /// <param name="units"> Units for the axis. </param>
+        void writeAxis(JsonWriter& w, const char* name, const std::string& label, const std::string& units)
         {
             w.key(name);
             w.beginObject();
             writeTitle(w, label);
+            writeTickSuffix(w, units);
             w.endObject();
         }
     }
@@ -80,12 +85,12 @@ namespace plotconv {
         }
         w.endArray();
 
-		// Sets the layout information for the line plot, which includes the title and axis labels.
+		// Sets the layout information for the line plot, which includes the title, axis labels, and units.
         w.key("layout");
         w.beginObject();
         writeTitle(w, figure.title);
-        writeAxisTitle(w, "xaxis", figure.xLabel);
-        writeAxisTitle(w, "yaxis", figure.yLabel);
+        writeAxis(w, "xaxis", figure.xLabel, figure.xUnits);
+        writeAxis(w, "yaxis", figure.yLabel, figure.yUnits);
         w.endObject();
 
         w.endObject();

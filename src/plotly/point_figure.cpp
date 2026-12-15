@@ -1,6 +1,6 @@
 #include "plotly/point_figure.h"
 
-#include "core/text_utils.h"
+#include "core/units.h"
 #include "plotly/figure_parts.h"
 
 namespace plotconv {
@@ -40,7 +40,7 @@ namespace plotconv {
 			// Sets the information displayed when hovering over a point: its node number, coordinates and color value.
             w.key("hovertemplate");
             w.writeString("Node #: %{pointNumber}<br>" + f.xLabel + ": %{x}<br>" + f.yLabel + ": %{y}<br>" + f.zLabel
-                + ": %{z}<br>" + f.colorLabel + ": %{customdata}" + f.colorUnits + "<extra></extra>");
+                + ": %{z}<br>" + f.colorLabel + ": %{customdata}" + tickSuffix(f.colorUnits) + "<extra></extra>");
 
 			// Sets the line joining the points.
             w.key("line");
@@ -72,7 +72,8 @@ namespace plotconv {
             w.beginObject();
             w.key("x");
             w.writeNumber(1.02);
-            writeTitle(w, labelWithUnits(f.colorLabel, f.colorUnits));
+            writeTitle(w, f.colorLabel);
+            writeTickSuffix(w, f.colorUnits);
             w.key("nticks");
             w.writeInteger(10);
             w.endObject();
@@ -131,7 +132,9 @@ namespace plotconv {
         w.key("layout");
         w.beginObject();
         writeTitle(w, figure.title);
-        writeScene(w, figure.xLabel, figure.xRange, figure.yLabel, figure.yRange, figure.zLabel, figure.zRange);
+        writeScene(w,   { figure.xLabel, figure.coordinateUnits, figure.xRange },
+                        { figure.yLabel, figure.coordinateUnits, figure.yRange },
+                        { figure.zLabel, figure.coordinateUnits, figure.zRange });
         writeMargin(w);
         writePlayStopButtons(w, kButtonsPlacement);
         writeSlider(w, figure.frameCount, figure.sliderPrefix, kSliderTopPadding);
