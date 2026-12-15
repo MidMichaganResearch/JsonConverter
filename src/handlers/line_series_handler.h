@@ -7,21 +7,23 @@
 #include "handlers/type_handler.h"
 
 namespace plotconv {
-
-    /// <summary>
-    /// Description of one file type whose data is a set of columns drawn as curves of a 2D line plot.
+    /// <summary> 
+    /// Sets the description of one file type whose data is a set of columns drawn as curves of a 2D line plot.
     /// </summary>
     struct LineSeriesType
     {
         std::string_view fileKey;
         std::string_view xLabel;
+        std::string_view xUnits;
         std::string_view yLabel;
         bool xFromFirstColumn;
         std::string_view titleSuffix;
         size_t ignoredLeadingLines;
     };
 
-    /// The table of supported line series types (line_series_types.cpp).
+    /// <summary>
+    /// Sets the table of supported line series types (line_series_types.cpp).
+    /// </summary>
     const std::vector<LineSeriesType>& lineSeriesTypes();
 
     /// <summary>

@@ -8,8 +8,9 @@
 namespace plotconv {
 
     /// <summary>
-    /// Description of one file type whose data is a sequence of frames of 3D points, each row being
-    /// "x, y, z, color value", drawn as an animated 3D point plot. NODES in the header gives the points per frame.
+    /// Sets the description of one file type whose data is a sequence of frames of 3D points, 
+    /// each row being "x, y, z, color value", drawn as an animated 3D point plot.
+    /// NODES in the header gives the points per frame.
     /// </summary>
     struct PointFramesType
     {
@@ -23,7 +24,9 @@ namespace plotconv {
         double frameWarningLimit;
     };
 
-    /// The table of supported point frames types.
+    /// <summary>
+    /// Gets the table of supported point frames types.
+    /// </summary>
     const std::vector<PointFramesType>& pointFramesTypes();
 
     /// <summary>

@@ -6,6 +6,7 @@
 #include "core/data_row.h"
 #include "core/json_writer.h"
 #include "core/text_utils.h"
+#include "core/units.h"
 #include "core/value_extremes.h"
 #include "plotly/surface_figure.h"
 
@@ -204,7 +205,8 @@ namespace plotconv {
         surface.title = std::move(title);
         surface.xLabel = std::string(type_.xLabel);
         surface.yLabel = std::move(yLabel);
-        surface.zLabel = labelWithUnits(type_.zLabel, header.units);
+        surface.zLabel = std::string(type_.zLabel);
+        surface.zUnits = valueUnits(header, warnings);
         surface.xRange = paddedRange(0.0, static_cast<double>(columns) - 1.0);
         surface.yRange = paddedRange(0.0, static_cast<double>(rows) - 1.0);
         surface.zRange = paddedRange(extremes.min(), extremes.max());

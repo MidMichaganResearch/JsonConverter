@@ -7,6 +7,7 @@
 #include "core/data_row.h"
 #include "core/json_writer.h"
 #include "core/text_utils.h"
+#include "core/units.h"
 #include "core/value_extremes.h"
 #include "plotly/point_figure.h"
 
@@ -249,11 +250,12 @@ namespace plotconv {
 		// Sets the main values for the point figure.
         PointFigure figure;
         figure.title = header.title.empty() ? context.path.stem().string() : header.title;
-        figure.xLabel = labelWithUnits(type_.xLabel, header.units);
-        figure.yLabel = labelWithUnits(type_.yLabel, header.units);
-        figure.zLabel = labelWithUnits(type_.zLabel, header.units);
+        figure.xLabel = std::string(type_.xLabel);
+        figure.yLabel = std::string(type_.yLabel);
+        figure.zLabel = std::string(type_.zLabel);
+        figure.coordinateUnits = valueUnits(header, frames.warnings);
         figure.colorLabel = std::string(type_.colorLabel);
-        figure.colorUnits = std::string(type_.colorUnits);
+        figure.colorUnits = displayUnits(type_.colorUnits);
         figure.xRange = paddedRange(frames.x.min(), frames.x.max());
         figure.yRange = paddedRange(frames.y.min(), frames.y.max());
         figure.zRange = paddedRange(frames.z.min(), frames.z.max());

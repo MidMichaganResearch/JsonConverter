@@ -9,7 +9,7 @@ namespace plotconv {
     {
         static const std::vector<PointFramesType> types = {
             // key | x label | y label | z label | color label | color units | node warning limit | frame warning limit
-            {"POS_", "X Position", "Y Position", "Z Position", "Twist", "\xC2\xB0", 10.0, 100.0},
+            {"POS_", "X Position", "Y Position", "Z Position", "Twist", "DEG", 10.0, 100.0},
         };
         return types;
     }

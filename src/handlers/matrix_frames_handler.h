@@ -6,27 +6,33 @@
 #include "handlers/type_handler.h"
 
 namespace plotconv {
-    /// Description of one file type whose data is a sequence of matrices
-    /// (one per output step), drawn as an animated surface.
-    ///
-    /// This is plain data on purpose. If a new type needs behaviour that these
-    /// fields cannot express, write a new TypeHandler instead of adding fields here.
+    /// <summary>
+    /// Sets the description of one file type whose data is a sequence of matrices (one per output step), drawn as an animated surface.
+    /// </summary>
+	/// <remarks>
+    /// If a new type needs behaviour that these fields cannot express, write a new TypeHandler instead of adding fields here.
+    /// </remarks>
     struct MatrixFramesType
     {
+		// Titles of the axis and the file key, used to label the JSON output.
         std::string_view fileKey;
         std::string_view xLabel;
         std::string_view yLabel;
         std::string_view zLabel;
 
-        // The header's NODES value is the extent of one matrix dimension.
+        // Header's NODES value is the extent of one matrix dimension.
         bool nodesAreColumns;
         int otherExtent;
     };
 
+    /// <summary>
     /// The table of supported matrix-frame types.
+    /// </summary>
     const std::vector<MatrixFramesType>& matrixFramesTypes();
 
+    /// <summary>
     /// Generic handler driven by one MatrixFramesType.
+    /// </summary>
     class MatrixFramesHandler final : public TypeHandler
     {
     public:

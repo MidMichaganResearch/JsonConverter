@@ -6,6 +6,7 @@
 #include "core/data_row.h"
 #include "core/json_writer.h"
 #include "core/text_utils.h"
+#include "core/units.h"
 #include "plotly/line_figure.h"
 
 namespace plotconv {
@@ -188,7 +189,9 @@ namespace plotconv {
         LineFigure figure;
         figure.title = std::move(title);
         figure.xLabel = std::string(type_.xLabel);
-        figure.yLabel = labelWithUnits(type_.yLabel, header.units);
+        figure.xUnits = displayUnits(type_.xUnits);
+        figure.yLabel = std::string(type_.yLabel);
+        figure.yUnits = valueUnits(header, warnings);
         figure.xValues = std::move(xValues);
         figure.seriesNames = std::move(names);
         figure.yValues = std::move(yValues);
